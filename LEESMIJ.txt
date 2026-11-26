@@ -1,0 +1,10 @@
+JavaScript - Les 4 | GTA: Vice City
+
+Open index.html in Edge, Chrome of Firefox.
+Alles werkt lokaal, behalve de gameplayvideo (internet nodig). Bij problemen met de videospeler kun je op Open op YouTube klikken.
+
+Presenteren: gebruik Vorige/Volgende, de pijltjestoetsen of kies een dia in de keuzelijst. Volledig scherm: F11 of de knop bovenin. Docentnotities: Notities. De demos worden onafhankelijk van elkaar uitgevoerd.
+
+De website bestaat uit 22 dia's gebaseerd op JavaScript_Les_4_Vice_City_Definitief.pptx. De toegangscode is verduidelijkt met juisteCode en ingevoerdeCode. De codevoorbeelden zijn vereenvoudigd lesmateriaal; niet de originele code van Rockstar.
+
+Bronnen voor de gameplaybeelden: Grand Theft Wiki, TheDriver-GTAVC4.jpg en TheDriver-GTAVC7.jpg. De video is GTA Series Videos, The Driver (Definitive Edition). Alle bronnen staan ook bij de bijbehorende docentnotities.

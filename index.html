@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="JavaScript les 4 - Keuzes en game-logica. Interactieve lespresentatie bij GTA: Vice City.">
+<title>JavaScript · Les 4 | Vice City</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="deck" class="deck">
+  <header class="topbar">
+    <div class="brand"><span class="js-mark">JS</span><div><b>JavaScript</b><small>LES 04 · KEUZES</small></div></div>
+    <div class="vice-mark"><span>VICE CITY</span><small>THE DRIVER</small></div>
+    <div class="top-actions"><button type="button" id="notes-toggle" class="utility" aria-expanded="false" title="Docentnotities"><span aria-hidden="true">▤</span> <span class="desktop-label">Notities</span></button><button type="button" id="fullscreen" class="utility" title="Volledig scherm (F)"><span aria-hidden="true">⛶</span> <span class="desktop-label">Volledig scherm</span></button></div>
+  </header>
+  <main id="stage" class="stage" aria-label="Lespresentatie"></main>
+  <footer class="nav">
+    <div class="nav-left"><button type="button" class="nav-button" id="prev" aria-label="Vorige dia">← <span>Vorige</span></button><label class="overview-label"><span class="visually-hidden">Ga naar dia</span><select id="jump" aria-label="Ga naar dia"></select></label></div>
+    <div class="progress-wrap"><span id="slide-count" class="slide-count">01 / 22</span><div class="progress" role="progressbar" aria-label="Voortgang" aria-valuemin="1" aria-valuemax="22" aria-valuenow="1"><div id="progress-fill"></div></div></div>
+    <button type="button" class="nav-button next" id="next" aria-label="Volgende dia"><span>Volgende</span> →</button>
+  </footer>
+</div>
+<aside id="notes-panel" class="notes-panel" hidden><header><strong>Docentnotities</strong><button type="button" class="utility" id="close-notes" aria-label="Notities sluiten">✕</button></header><div id="note-content"></div><details><summary>Bronnen bij deze dia</summary><div id="note-sources"></div></details></aside>
+<script src="script.js"></script>
+</body>
+</html>
