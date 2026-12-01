@@ -1,0 +1,55 @@
+/* Extra opmaak voor de lesroutes; oorspronkelijke Grove Street-thema blijft behouden. */
+.route-link{font-size:13px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;padding:8px 11px;border:1px solid var(--line);border-radius:7px;white-space:nowrap}.route-link:hover{background:#263b27}.hub{max-width:1180px;margin:0 auto;padding:clamp(22px,4vw,55px);display:grid;gap:26px}.hub-head{display:grid;gap:10px}.hub h1{max-width:950px}.hub .intro{max-width:820px;color:var(--muted);font-size:18px}.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.route-card{padding:25px;display:grid;gap:12px;align-content:start;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.route-card h2{color:var(--ink);font-size:30px}.route-card p{color:var(--muted);font-size:16px}.route-card .meta{font-size:12px;color:var(--green);font-weight:800;letter-spacing:.1em;text-transform:uppercase}.route-card .launch{margin-top:5px;display:block;padding:13px 15px;border-radius:7px;background:var(--green);color:#102015;text-decoration:none;text-align:center;font-weight:800}.route-card.secondary .launch{background:#263b28;color:var(--green);border:1px solid #536e48}.route-card ul{font-size:16px}.hub-footer{border-top:1px solid var(--line);padding-top:17px;font-size:13px;color:var(--muted)}.hub h3{color:var(--gold)}.route-slide .codebody{font-size:clamp(13px,1.15vw,19px);max-height:43vh}.route-slide .codebody.dense{font-size:clamp(12px,1vw,17px)}.route-slide .explain{font-size:.86em}.route-slide .card p{line-height:1.35}.route-slide .array{grid-template-columns:repeat(4,minmax(0,1fr))}.route-slide .array .cell{min-width:0;overflow-wrap:anywhere}.route-data{background:#0b1710;border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px;min-height:64px}.route-data pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.12vw,18px)/1.4 var(--mono);color:var(--green)}.route-list{display:grid;gap:6px;min-height:42px;padding:9px;border:1px dashed #58764d;border-radius:7px;color:var(--muted)}.route-list p{border:1px solid #40563b;background:#223824;border-radius:6px;color:var(--ink);padding:7px 10px}.route-inventory-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.route-count{color:var(--green);font-weight:700}.route-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.route-pick{background:#102017;border:1px solid var(--line);border-radius:7px;padding:8px;display:grid;grid-template-columns:36px 1fr;gap:5px 9px;align-items:center;min-width:0}.route-pick img{height:36px;width:36px}.route-pick b{font-size:.83em}.route-pick small{display:block;color:var(--muted);font-size:.64em}.route-pick button{grid-column:1/-1;font-size:.75em;padding:6px 9px}.step-caption{color:var(--gold);font-size:.78em;font-weight:700}.route-kicker{display:flex;justify-content:space-between;gap:8px;align-items:center}.route-duration{font-size:12px;color:var(--muted);white-space:nowrap}.route-slide .callout{font-size:.82em}.route-slide .console{min-height:40px;white-space:pre-wrap}.route-slide .console::before{content:'CONSOLE / UITKOMST'}.route-slide .route-inline{font-family:var(--mono);color:var(--green)}.route-slide .photo img{max-height:32vh;object-fit:contain;background:#08110b}.route-slide .media-fallback{min-height:180px}.route-slide .video-wrap{min-height:0;aspect-ratio:16/9}.route-slide .video-cover img{max-height:32vh;object-fit:cover}.route-slide .video-wrap iframe{width:100%;height:100%;border:0}.route-slide .video-cover{height:100%;display:grid;place-items:center}.route-slide .video-cover button{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap}.route-slide .video-wrap{position:relative;overflow:hidden}.route-slide .video-cover{position:relative}.route-slide .video-cover img{width:100%;height:100%}.route-slide .video-cover:has(img[hidden]){min-height:200px;background:#102017}.route-slide .route-picks .actions{grid-column:1/-1}.route-slide .actions{flex-wrap:wrap}.route-slide .route-picks button:disabled{opacity:.5}.route-slide .mini-result{font-family:var(--mono);font-size:.85em;background:#0b1710;border-radius:6px;padding:10px;overflow-wrap:anywhere}.route-slide .table{font-size:.8em}.assignment{display:grid;gap:16px;max-width:1020px;margin:0 auto;padding:32px clamp(18px,4vw,45px)}.assignment h2{color:var(--gold)}.assignment ul,.assignment ol{line-height:1.55}.assignment .card{padding:20px}.assignment .small{font-size:14px}.route-quiz{display:grid;gap:10px}.route-quiz [role=status]{min-height:24px}.route-slide .track{display:grid;gap:8px}.route-slide .track .step{padding:8px 10px}.route-slide .train svg{max-height:140px}.route-slide .photo figcaption{font-size:11px}.route-slide .source-links{font-size:12px}.route-slide .small{font-size:.79em}.route-slide .card .codebody{max-height:24vh}.route-slide .split-display{display:grid;grid-template-columns:1fr 1fr;gap:9px}.route-slide .route-list{max-height:180px;overflow:auto}.route-slide .compact-code .codebody{max-height:50vh}.route-slide .small-card{font-size:.85em}.route-slide .slidehead h1{font-size:clamp(31px,3.3vw,54px)}
+@media(max-width:900px){.route-grid,.route-slide .split-display{grid-template-columns:1fr}.route-slide .codebody{max-height:42vh}.route-slide .photo img{max-height:unset}.route-slide .array{grid-template-columns:repeat(2,minmax(0,1fr))}.route-card{padding:20px}.top .route-link{font-size:11px;padding:6px}.navtools{flex-wrap:wrap;justify-content:end}.route-slide .video-wrap{max-height:45vh}.route-slide .route-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px) and (max-height:740px){.route-slide .codebody{font-size:clamp(12px,1.06vw,17px)}.route-slide .card{gap:7px}.route-slide .route-pick{padding:5px;gap:4px 7px}.route-slide .route-list{max-height:140px}.route-slide .explain{font-size:.79em}.route-slide .slidehead h1{font-size:clamp(29px,3vw,42px)}}
+@media(max-width:480px){.top{gap:6px;padding:0 10px}.top .navtools{gap:3px}.top .navtools button{padding:5px}.route-slide .route-picks{grid-template-columns:1fr}.route-slide .video-cover button{font-size:12px}.route-card h2{font-size:25px}}
+/* Einddemo compact genoeg voor een 720p-beamer, ook na vier vondsten. */
+@media(min-width:901px){
+ .route-slide[data-route="2"][data-step="9"]{padding-top:10px;padding-bottom:10px;gap:8px}
+ .route-slide[data-route="2"][data-step="9"] .card{padding:10px;gap:6px}
+ .route-slide[data-route="2"][data-step="9"] .route-picks{gap:5px}
+ .route-slide[data-route="2"][data-step="9"] .route-pick{padding:5px;grid-template-columns:30px minmax(0,1fr) auto;gap:5px}
+ .route-slide[data-route="2"][data-step="9"] .route-pick img{width:30px;height:30px}
+ .route-slide[data-route="2"][data-step="9"] .route-pick button{grid-column:3;grid-row:1;align-self:center;padding:5px 7px;font-size:.67em}
+ .route-slide[data-route="2"][data-step="9"] .route-pick small{font-size:.59em}
+ .route-slide[data-route="2"][data-step="9"] .route-data{padding:6px 9px;min-height:44px;gap:3px}
+ .route-slide[data-route="2"][data-step="9"] .route-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:105px;padding:5px;gap:4px}
+ .route-slide[data-route="2"][data-step="9"] .route-list p{padding:4px 7px;font-size:.85em}
+ .route-slide[data-route="2"][data-step="9"] .console{padding:6px 9px;min-height:36px}
+ .hub{gap:18px;padding-top:30px;padding-bottom:30px}.hub-head{gap:7px}.route-card{padding:18px;gap:9px}.route-card .launch{padding:11px 15px}.route-card.secondary h2{font-size:25px}
+}
+
+/* Navigatie en kleine schermen. */
+
+
+
+
+
+@media(max-width:1100px){.foot .hide-mobile{display:none}.foot{gap:8px;padding:0 12px}.navright{gap:5px}}
+@media(max-width:600px){.foot{grid-template-columns:auto minmax(0,1fr);height:88px;padding:6px 10px}.foot .navright{grid-column:1/-1;justify-content:space-between}.presentation{height:calc(100dvh - 153px)}.foot .route-link{padding:5px 8px;font-size:12px}.route-slide .route-duration{white-space:normal;text-align:right;font-size:10px}}
+
+/* Herstelde missiedia's: beeld links, uitleg rechts, zoals de oorspronkelijke les. */
+.route-slide.mission-intro .hero{margin:auto 0;align-items:center}
+.route-slide.mission-intro .hero .photo img{aspect-ratio:16/9;max-height:53vh}
+.route-slide[data-slide="2"] .video-cover img{max-height:none;object-fit:cover}
+.route-slide[data-slide="2"] .video-cover button{position:relative;bottom:auto;left:auto;transform:none}
+.route-slide[data-slide="3"] .photo img{max-height:52vh;aspect-ratio:16/9;object-fit:contain}
+.route-slide[data-slide="3"] .media-fallback{min-height:180px}
+@media (max-width:900px){.route-slide.mission-intro .hero{margin:0}.route-slide[data-slide="3"] .photo img{max-height:none}}
+
+/* Startpagina: twee lesmomenten en een lokaal gameplaybeeld. */
+.hub-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.hub-photo{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.hub-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.hub-photo figcaption{font-size:12px;padding:8px 12px;color:var(--muted)}
+.hub-hero .hub-head h1{font-size:clamp(34px,4vw,60px);line-height:1.05}
+.route-kicker .lesson-model{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.codefocus{border-color:var(--green)!important}
+.loop-variable{display:grid;gap:4px;padding:7px 10px;background:#0b1710;border:1px solid var(--line);border-radius:7px;font-size:.8em}
+.loop-variable code{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green)}
+@media(max-width:900px){.hub-hero{grid-template-columns:1fr}.hub-photo{max-width:620px}}
+
+/* Dia 11: lokaal beeld bij de overgang van de missie naar het vondstenlogboek. */
+.route-slide .transition-photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:46vh}
+.route-slide .transition-photo figcaption{line-height:1.35;display:block}
+@media(max-width:900px){.route-slide .transition-photo img{max-height:none}}

@@ -1,0 +1,82 @@
+INHOUDS- EN VORMCONTROLE — LES 5 / TWEE LESMOMENTEN
+
+Lesmoment 1: 24 dia's. Originele missiedia's teruggezet; arrays, objecten,
+index, length, push, parameters, includes, if, events en console.
+Lesmoment 2: 29 dia's. DOM, querySelector, createElement, textContent,
+appendChild, for...of, leegmaken, tellen, afbeeldingen en alt-tekst,
+status wijzigen, verwijderen, eenmalige beloningen en testen.
+Er zijn geen aparte categorieën of routes voor moeilijkere voorbeelden.
+De bestaande voorwaarden voor de opdracht zijn niet verzwaard.
+De code van beide inventarisvarianten is afzonderlijk beschikbaar. Meng geen
+objecten en strings in dezelfde inventaris. Behoud de beloningsregels uit week 4.
+
+Beeldmateriaal: assets/mission-briefing.jpg is een uitsnede uit het aangeleverde
+screenshot van de eerdere lesversie, met oorspronkelijk GTA Series Videos-watermerk.
+Dit beeld wordt lokaal gebruikt bij de introductie, video en missiestap Idlewood.
+De andere missiebeelden zijn afkomstig van de bestaande externe bronnen hieronder.
+Dia 11, lesmoment 1: gebruikt nu assets/mission-briefing.jpg, een lokaal opgeslagen echte screenshot uit Wrong Side of the Tracks. De oude lesillustratie assets/missie-naar-inventaris.webp blijft alleen als reservebestand aanwezig.
+De vier voorwerpen horen bij andere missies; de pijl verbeeldt de overgang
+naar ons eigen vondstenlogboek, niet een spelmechaniek uit de treinmissie.
+
+UITGEVOERDE CONTROLE VAN DEZE VERSIE
+- De startpagina bevat alleen de twee lesmomenten en een lokaal briefingbeeld.
+- Alle 53 dia's geopend op 1366 x 768 en 1280 x 720 zonder JavaScript-runtimefouten.
+- Gericht gecontroleerd: de gekozen index en kopieerbare code, afzonderlijke Vagos,
+  includes en !includes, return kaart, correcte/onjuiste HTML-hertekening,
+  dubbele vondsten, de twee lijsten, eerste en herhaalde beloning, de sleutelcontrole,
+  de eventlistener en de acht ingebouwde inventaristests.
+- EerderGevonden gebruikt nu de al behandelde includes()-methode op de array met id's.
+- De code met namen en objecten blijft gescheiden en beide voorbeelden staan in de les.
+- Getest in Chromium met de werkelijke HTML/CSS/JS inline en lokale afbeeldingen
+  als data-URL; routeparameter gesimuleerd. Directe webservernavigatie en externe
+  downloads zijn hier geblokkeerd. Externe video en overige externe beelden
+  zijn daarom niet live geverifieerd. De daadwerkelijke webhost is niet getest.
+
+AANVULLENDE CONTROLE DIA 11
+- Dia 11 gebruikt nu een echte lokale screenshot; de WebP-lesillustratie is niet meer de primaire weergave.
+- Alle 53 dia's opnieuw geopend op 1366 x 768 en 1280 x 720.
+- 66 gerichte controles geslaagd, inclusief afbeelding en vier voorwerpen op dia 11.
+- Geen JavaScript-runtimefouten of overflow bij deze test.
+- Externe video en externe gameplaybeelden blijven buiten de lokale test.
+
+BRONNEN — LES 5
+
+1. ECHTE GTA-CONTEXT
+Wrong Side of the Tracks: Big Smoke's huis in Idlewood, Glendale naar Unity Station,
+vier Los Santos Vagos op de Brown Streak, CJ rijdt de Sanchez en Big Smoke helpt,
+na de vier Vagos moet CJ Big Smoke naar huis brengen. De missie kan onder meer mislukken
+als de trein ontsnapt met Vagos aan boord. Beloning: respect; Just Business wordt beschikbaar.
+De missie-demo modelleert alleen voortgang, ontsnappen van de trein en de terugkeer naar huis,
+niet alle mogelijke fail-voorwaarden of de interne Rockstar-code.
+Bronnen:
+https://www.gtabase.com/gta-san-andreas/missions/wrong-side-of-the-tracks
+https://www.grandtheftwiki.com/Wrong_Side_Of_The_Tracks
+https://gta.fandom.com/wiki/Wrong_Side_of_the_Tracks
+
+Echte voorwerpen en acties in andere GTA-missies:
+Spuitbus — Tagging Up Turf; graffiti overspuiten.
+https://gta.fandom.com/wiki/Tagging_Up_Turf
+https://www.gtabase.com/gta-san-andreas/weapons/spray-can
+Brandblusser — Burning Desire; vuur blussen om Denise te redden.
+https://www.gtabase.com/gta-san-andreas/missions/burning-desire
+Camera — Photo Opportunity; foto's van de doelpersonen.
+https://www.gtabase.com/gta-san-andreas/missions/photo-opportunity
+Parachute — Stowaway; het vliegtuig verlaten.
+https://www.gtabase.com/gta-san-andreas/missions/stowaway
+Camera, spuitbus en brandblusser delen slot 10; parachute zit in slot 12.
+Daarom is het lesmodel een logboek van vondsten over meerdere missies, geen weergave
+van tegelijkertijd gedragen GTA-uitrusting. Statuslabels en +10 lespunten zijn eigen lesregels.
+https://www.gtabase.com/gta-san-andreas/weapons/
+
+Gameplaybronnen (beelden op afstand; online beschikbaarheid kan veranderen):
+https://i.ytimg.com/vi/6y7o3RNgWR8/maxresdefault.jpg
+https://static.wikia.nocookie.net/gtawiki/images/4/49/WrongSideOfTheTracks-GTASA-Mission.png/revision/latest/scale-to-width-down/1200?cb=20230428042125
+https://cdn.alfabetajuega.com/alfabetajuega/2023/08/mision-lado-equivocado-de-las-vias.jpg
+https://www.gtabase.com/images/jch-optimize/ng/images_gta-san-andreas_missions_wrong-side-of-the-tracks.webp
+https://www.supersoluce.com/sites/default/files/node/2830807/soluce-gta-san-andreas-wrong-side-of-the-tracks-001.jpg
+https://www.gtabase.com/images/gta-san-andreas/missions/tagging-up-turf.jpg
+Video's:
+https://www.youtube.com/watch?v=6y7o3RNgWR8
+https://www.youtube.com/watch?v=ZaqpcybxUqs&t=5282s
+Gamebeelden en gamepersonages: Rockstar Games / Take-Two Interactive.
+
