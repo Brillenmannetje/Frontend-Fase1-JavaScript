@@ -22,8 +22,7 @@ const PHOTOS = {
 function link(url,label){const external=/^https?:/.test(url);return `<a href="${esc(url)}" ${external?'target="_blank" rel="noopener noreferrer"':''}>${esc(label)} ${external?'↗':'→'}</a>`;}
 function photo(key){const p=PHOTOS[key];return `<figure class="photo"><img data-photo="${key}" alt="${esc(p.alt)}" referrerpolicy="no-referrer" hidden><div class="media-fallback" data-fallback="${key}"><strong>${esc(p.label)}</strong><span>Gameplaybeeld wordt geladen…</span>${link(p.page,'Open originele bron')}</div><figcaption><span>${esc(p.label)} · ${esc(p.credit)}</span>${link(p.page,'Bron')}</figcaption></figure>`;}
 function loadPhotos(root=document){for(const img of root.querySelectorAll('img[data-photo]')){const p=PHOTOS[img.dataset.photo];const fallback=img.parentElement.querySelector('.media-fallback');let i=0;const tryNext=()=>{if(i<p.src.length){img.src=p.src[i++];}else{img.hidden=true;fallback.hidden=false;fallback.querySelector('span').textContent='Beeldbron niet bereikbaar. Bekijk de oorspronkelijke bron of bekijk het filmpje.';}};img.onload=()=>{img.hidden=false;fallback.hidden=true;};img.onerror=tryNext;tryNext();}}
-const syntax = text => {const pattern=/(\/\/[^\n]*|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:let|const|function|return|for|of|if|else|true|false)\b|\b\d+\b)/g;let html='',i=0;for(const m of text.matchAll(pattern)){html+=esc(text.slice(i,m.index));let v=m[0],kind=v.startsWith('//')?'com':/^["']/.test(v)?'str':/^\d/.test(v)?'num':'kw';html+=`<span class="${kind}">${esc(v)}</span>`;i=m.index+v.length;}return html+esc(text.slice(i));};
-const code = (text,label='JavaScript',dense=false) => `<div class="codebox"><div class="codebar"><span>${esc(label)}</span><button class="copy" data-copy="${esc(text)}">Kopieer</button></div><div class="codebody ${dense?'dense':''}">${text.split('\n').map((line,i)=>`<div class="line" data-line="${i+1}"><span class="ln">${i+1}</span><span>${syntax(line)||' '}</span></div>`).join('')}</div></div>`;
+const code = window.LessonTools.code;
 const cols=(a,b,wide=false)=>`<div class="cols ${wide?'wide':''}"><div class="stack">${a}</div><div class="stack">${b}</div></div>`;
 const card=(title,body)=>`<div class="card"><h2>${title}</h2>${body}</div>`;
 const note=(text)=>`<div class="callout">${text}</div>`;
@@ -32,7 +31,7 @@ const btn=(id,label,primary=false)=>`<button id="${id}" ${primary?'class="primar
 const out=(text='')=>`<div class="console" id="output" role="status">${esc(text)}</div>`;
 function print(text,log=true){const el=$('#output');if(el)el.textContent=text;if(log)console.log(text);}
 function highlight(lines){for(const el of document.querySelectorAll('.line'))el.classList.toggle('hot',lines.includes(Number(el.dataset.line)));}
-function updateCodeLine(number,text,box=0){const codebox=document.querySelectorAll('#stage .codebox')[box];if(!codebox)return;const copy=codebox.querySelector('.copy');const lines=copy.dataset.copy.split('\n');lines[number-1]=text;copy.dataset.copy=lines.join('\n');const row=codebox.querySelector('.line[data-line="'+number+'"]');row.lastElementChild.innerHTML=syntax(text)||' ';copy.textContent='Kopieer';}
+const updateCodeLine = window.LessonTools.updateCodeLine;
 function highlightText(parts,box=0){const codebox=document.querySelectorAll('#stage .codebox')[box];if(!codebox)return;for(const row of codebox.querySelectorAll('.line'))row.classList.toggle('hot',parts.some(t=>row.lastElementChild.textContent.trim()===t));}
 function on(id,fn){const el=document.getElementById(id);if(el)el.onclick=fn;}
 function answer(question,answerText){return `<div class="card"><p class="prompt">${question}</p><div>${btn('reveal','Toon antwoord')}</div><p id="answer" class="question-answer" hidden>${answerText}</p></div>`;}
@@ -108,12 +107,13 @@ function integrate(base, extras) {
 const moment=new URLSearchParams(location.search).get('moment')==='2'?2:1;
 const route=moment===1?integrate(A,extraA):integrate(B,extraB);let current=0;const stage=$('#stage'),jump=$('#jump');
 function show(i){
+    window.LessonTools.closeZoom();
     current=Math.max(0,Math.min(i,route.length-1));
     const s=route[current];
     const kicker='Lesmoment '+moment+' / '+(moment===1?'Gegevens opslaan':'Gegevens zichtbaar maken');
     const intro=moment===1 && s.original===1;
     const model=s.extra?(s.original>=7&&s.original<=10?'Objecten op de trein':s.original>=14&&s.original<=37?'Inventaris met objecten':''):(moment===1&&s.baseNumber>=5&&s.baseNumber<=9||moment===2&&s.baseNumber<=9?'Inventaris met namen':'');
-    stage.innerHTML=`<article class="slide route-slide ${intro?'mission-intro':''}" data-route="${moment}" ${s.extra?`data-slide="${s.original}"`:`data-step="${s.baseNumber}"`}><header class="slidehead" ${intro?'hidden':''}><div class="route-kicker"><span class="eyebrow">${esc(kicker)}</span>${model?`<span class="lesson-model">${esc(model)}</span>`:''}</div><h1>${esc(s.title)}</h1><p>${esc(s.sub)}</p></header>${s.body()}</article>`;
+    stage.innerHTML=`<article class="slide route-slide ${intro?'mission-intro':''}" data-route="${moment}" ${s.extra?`data-slide="${s.original}"`:`data-step="${s.baseNumber}"`}><header class="slidehead"><div class="route-kicker"><span class="eyebrow">${esc(kicker)}</span>${model?`<span class="lesson-model">${esc(model)}</span>`:''}</div><h1>${esc(s.title)}</h1><p>${esc(s.sub)}</p></header><div class="slide-content" tabindex="0" aria-label="Inhoud van de dia">${s.body()}</div></article>`;
     stage.scrollTop=0;
     $('#section').textContent=moment===1?'Gegevens opslaan':'Gegevens zichtbaar maken';
     $('#counter').textContent=String(current+1).padStart(2,'0')+' / '+String(route.length).padStart(2,'0');
@@ -125,6 +125,7 @@ function show(i){
     if(s.extra)window.Les5Voorbeelden.loadPhotos(stage);else loadPhotos(stage);
     for(const b of stage.querySelectorAll('.copy')) b.onclick=async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(b.dataset.copy);}else{let t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy unavailable');}b.textContent='Gekopieerd';}catch{b.textContent='Selecteer de code';}};
     if(s.init)s.init();
+    window.LessonTools.prepare(stage);
     if(!$('#notes').hidden)showNotes();
 }
 function showNotes(){
@@ -137,4 +138,4 @@ function showNotes(){
 function toggleNotes(){const n=$('#notes');n.hidden=!n.hidden;$('#notesButton').setAttribute('aria-expanded',String(!n.hidden));if(!n.hidden)showNotes();}
 async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{alert('Gebruik F11 voor volledig scherm.');}}
 $('#routeBrand').textContent='JavaScript / Les 05 · Moment '+moment;$('#otherMoment').href='les.html?moment='+(moment===1?2:1);$('#otherMoment').textContent='Lesmoment '+(moment===1?2:1);
-jump.innerHTML=route.map((s,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} · ${esc(s.title)}</option>`).join('');jump.onchange=()=>show(Number(jump.value));on('prev',()=>show(current-1));on('next',()=>show(current+1));on('notesButton',toggleNotes);on('fullButton',fullscreen);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#notes').hidden){toggleNotes();return;}if(e.target.matches('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!e.target.matches('button,a'))){e.preventDefault();show(current+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(current-1);}else if(e.key==='Home'){e.preventDefault();show(0);}else if(e.key==='End'){e.preventDefault();show(route.length-1);}else if(e.key.toLowerCase()==='f'){e.preventDefault();fullscreen();}});show(0);
+jump.innerHTML=route.map((s,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} · ${esc(s.title)}</option>`).join('');jump.onchange=()=>show(Number(jump.value));on('prev',()=>show(current-1));on('next',()=>show(current+1));on('notesButton',toggleNotes);on('fullButton',fullscreen);document.addEventListener('keydown',e=>{if(window.LessonTools.isZoomed())return;if(e.key==='Escape'&&!$('#notes').hidden){toggleNotes();return;}if(e.target.matches('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!e.target.matches('button,a'))){e.preventDefault();show(current+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(current-1);}else if(e.key==='Home'){e.preventDefault();show(0);}else if(e.key==='End'){e.preventDefault();show(route.length-1);}else if(e.key.toLowerCase()==='f'){e.preventDefault();fullscreen();}});show(0);

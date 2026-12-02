@@ -15,7 +15,7 @@ screenshot van de eerdere lesversie, met oorspronkelijk GTA Series Videos-waterm
 Dit beeld wordt lokaal gebruikt bij de introductie, video en missiestap Idlewood.
 De andere missiebeelden zijn afkomstig van de bestaande externe bronnen hieronder.
 Dia 11, lesmoment 1: gebruikt nu assets/mission-briefing.jpg, een lokaal opgeslagen echte screenshot uit Wrong Side of the Tracks. De oude lesillustratie assets/missie-naar-inventaris.webp blijft alleen als reservebestand aanwezig.
-De vier voorwerpen horen bij andere missies; de pijl verbeeldt de overgang
+De vier voorwerpen horen bij andere missies; de dia legt de overgang uit
 naar ons eigen vondstenlogboek, niet een spelmechaniek uit de treinmissie.
 
 UITGEVOERDE CONTROLE VAN DEZE VERSIE
@@ -80,3 +80,23 @@ https://www.youtube.com/watch?v=6y7o3RNgWR8
 https://www.youtube.com/watch?v=ZaqpcybxUqs&t=5282s
 Gamebeelden en gamepersonages: Rockstar Games / Take-Two Interactive.
 
+
+AANVULLENDE CONTROLE PRESENTATIEOPMAAK EN ZOOM
+- Alle 53 dia's geopend op 1366 x 768, 1280 x 720, 1920 x 1080 en 390 x 844.
+- 46 codeblokken (20 in lesmoment 1 en 26 in lesmoment 2) krijgen lokale
+  Prism-syntaxmarkering en eigen zoomknoppen. HTML-fragmenten worden als HTML
+  gemarkeerd; JavaScript-regels als JavaScript. Kopieerbare bron blijft gewone tekst.
+- Op elk formaat is de titelpositie en de startpositie van de inhoud gelijk op
+  alle dia's. Geen horizontale overflow van de dia-inhoud of afgesneden koppen.
+  Op de drie desktopformaten geen verticale overflow van de dia-inhoud bij openen;
+  lange codeblokken hebben wel hun eigen scrollbalk. Op mobiel scrollt de inhoud.
+- 63 gerichte controles geslaagd. Getest: codezoom op 125 en 150%, Escape,
+  terug naar 100%, behoud van gekozen Vagos en bijbehorende code, live interactie
+  tijdens zoom, previewzoom, lokaal beeld op dia 11, HTML-opbouw en eenmalige
+  beloningen. De acht ingebouwde inventaristests slagen. Geen runtimefouten.
+- De browser heeft de daadwerkelijke lokale HTML/CSS/JavaScript ingeladen via
+  inline-testbestanden en lokale data-URL's. De routeparameter is gesimuleerd,
+  omdat directe webservernavigatie hier geblokkeerd is. Externe video en media
+  en de daadwerkelijke webhost blijven buiten de test.
+- Prism is lokaal meegeleverd onder MIT-licentie (vendor/PRISM-LICENSE.txt).
+  Geen internetverbinding nodig voor syntax highlighting of zoom.

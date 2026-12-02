@@ -1,0 +1,150 @@
+/* Presentation layout, local Prism theme and individual element magnification. */
+#stage.presentation{display:block;overflow:hidden;min-height:0}
+#stage .route-slide{
+    --slide-pad:clamp(22px,4vw,68px);
+    --heading-height:clamp(116px,15.2vh,154px);
+    --body-gap:clamp(12px,1.6vh,20px);
+    width:min(1600px,100%);height:100%;min-height:0;margin:0 auto;padding:0;
+    grid-template-rows:var(--heading-height) minmax(0,1fr);gap:0;align-content:stretch;
+}
+#stage .route-slide .slidehead{
+    padding:clamp(13px,2.1vh,25px) var(--slide-pad) 0;
+    gap:6px;align-content:start;min-width:0;
+}
+#stage .route-slide .slidehead h1{font-size:clamp(30px,3.05vw,52px);line-height:1.08;letter-spacing:-.04em}
+#stage .route-slide .slidehead p{font-size:.94em;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+#stage .route-slide .slide-content{
+    min-height:0;min-width:0;display:grid;align-content:start;gap:var(--body-gap);
+    padding:12px var(--slide-pad) 22px;overflow:auto;scrollbar-width:thin;
+    scrollbar-gutter:stable;outline:none;
+}
+#stage .route-slide .slide-content:focus-visible{outline:2px solid #769969;outline-offset:-3px}
+#stage .route-slide .cols{gap:clamp(20px,2.1vw,36px);align-items:start}
+#stage .route-slide .stack{gap:var(--body-gap)}
+#stage .route-slide .card{padding:clamp(12px,1.2vw,20px);gap:clamp(10px,1.3vh,16px);align-content:start}
+#stage .route-slide .explain{gap:9px;padding:12px 14px}
+#stage .route-slide .card p{line-height:1.42}
+#stage .route-slide .actions{gap:8px;row-gap:8px}
+#stage .route-slide .mission-intro .hero,#stage .route-slide.mission-intro .hero{margin:0;align-items:start}
+.intro-text{display:grid;align-content:start;gap:12px;padding:16px 0}
+#stage .route-slide .intro-text .quote{margin:8px 0;font-size:clamp(24px,3vw,48px);line-height:1.18}
+/* The original slide is still scrollable, but the heading and navigation never move. */
+#stage .route-slide .photo img{max-height:min(39vh,440px)}
+#stage .route-slide[data-slide="3"] .photo img,#stage .route-slide.mission-intro .photo img{max-height:min(45vh,500px)}
+#stage .route-slide .codebody{max-height:46vh;line-height:1.48;padding:9px 0;background:#0b1410;scrollbar-width:thin;color:#ecf0e9}
+#stage .route-slide .codebody.dense{line-height:1.4}
+#stage .route-slide .card .codebody{max-height:24vh}
+#stage .route-slide .codebody:focus-visible{outline:2px solid #88b372;outline-offset:-2px}
+#stage .route-slide .ln{color:#819789;font-size:.76em;flex-shrink:0;min-width:29px;margin-right:12px}
+#stage .route-slide .line{padding-top:1px;padding-bottom:1px}
+#stage .route-slide .line.hot{background:#304829;border-left-color:#b6eb84}
+/* High contrast, distinctly coloured token categories (also visible on active lines). */
+.token.comment,.token.prolog,.token.doctype,.token.cdata{color:#96b39a;font-style:italic}
+.token.keyword,.token.atrule,.token.control-flow{color:#d8b7ff}
+.token.string,.token.char,.token.attr-value,.token.template-string{color:#ffd29b}
+.token.number,.token.boolean,.token.constant{color:#b6e3a8}
+.token.function,.token.function-variable{color:#ffe28d}
+.token.property,.token.literal-property,.token.member-access,.token.attr-name,.token.parameter{color:#a7dbff}
+.token.operator{color:#f3aec7}
+.token.punctuation{color:#c1d0c7}
+.token.tag{color:#99ceff;font-size:inherit;font-weight:inherit;letter-spacing:normal;text-transform:none;display:inline;padding:0;border:0;border-radius:0}
+.token.builtin,.token.class-name,.token.namespace{color:#86e5ce}
+.token.regex,.token.important,.token.entity{color:#f5be8d}
+.token.deleted{color:#ffb1ad}.token.inserted{color:#b6e3a8}
+#stage code:not(.source-line),#stage .mini-source,#stage .route-data pre{font-family:var(--mono)}
+#stage .explain code,#stage .callout code{font-size:.95em;font-weight:600;background:#0b1710;padding:1px 3px;border-radius:3px}
+/* Compact element controls in the title bar; no extra layout row on normal cards. */
+.panel-heading,.codebar-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.panel-heading h2{flex:1;min-width:0}
+.panel-heading-minimal{justify-content:flex-end}
+.codebar{gap:8px;letter-spacing:0}
+.code-label{min-width:0;overflow-wrap:anywhere}
+.codebar-tools{flex-shrink:0;justify-content:flex-end}
+.element-zoom-controls{display:inline-flex;align-items:center;gap:0;flex-shrink:0;border:1px solid #40563e;border-radius:6px;background:#102019;color:#bed0c0;white-space:nowrap;line-height:1;font-family:var(--sans);font-weight:600;font-size:11px}
+.element-zoom-controls button{display:grid;place-items:center;min-width:25px;height:26px;padding:0 6px;border:0;background:transparent;border-radius:4px;font:700 17px/1 var(--sans);color:var(--ink)}
+.element-zoom-controls button:disabled{opacity:.35}
+.element-zoom-controls .zoom-percent{min-width:35px;text-align:center;padding:0 3px;font-size:10px;font-variant-numeric:tabular-nums}
+.element-zoom-controls .zoom-plus{color:var(--green)}
+.media-zoom-controls{position:absolute;top:10px;right:10px;z-index:2;background:#0b1710ed;box-shadow:0 2px 10px #0005}
+/* Native modal preserves the actual interactive nodes and keyboard focus. */
+.lesson-zoom-dialog{color:var(--ink);background:#101d15;border:1px solid #5b7a4e;border-radius:12px;width:min(1200px,94vw);max-width:94vw;max-height:90dvh;padding:0;overflow:hidden;box-shadow:0 20px 70px #0009;font-family:var(--sans)}
+.lesson-zoom-dialog[open]{display:flex;flex-direction:column}
+.lesson-zoom-dialog::backdrop{background:#030b07d9;backdrop-filter:blur(3px)}
+.zoom-dialog-head{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);background:#14271a;flex-shrink:0;min-width:0}
+.zoom-dialog-head strong{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--gold);font-size:16px}
+.zoom-dialog-head .element-zoom-controls button{height:34px;min-width:36px;font-size:20px}
+.zoom-dialog-head .zoom-percent{min-width:49px;font-size:13px}
+.zoom-close{font-size:13px;white-space:nowrap}
+.zoom-dialog-content{overflow:auto;min-height:0;max-height:calc(90dvh - 65px);padding:16px;scrollbar-width:thin;overscroll-behavior:contain}
+.zoomed-element{zoom:var(--element-scale,1.25);width:100%;max-width:none;min-width:0;margin:0!important}
+.zoomed-element .element-zoom-controls{display:none!important}
+#stage .lesson-zoom-dialog .codebody,#stage .lesson-zoom-dialog .photo img,#stage .lesson-zoom-dialog .train svg,#stage .lesson-zoom-dialog .route-list,#stage .lesson-zoom-dialog .data-list,#stage .lesson-zoom-dialog #redrawCards{max-height:none!important}
+#stage .lesson-zoom-dialog .codebody{font-size:clamp(13px,1.16vw,19px);line-height:1.5;overflow:auto}
+#stage .lesson-zoom-dialog .codebody.dense{font-size:clamp(12px,1.06vw,17px)}
+#stage .lesson-zoom-dialog .video-cover img{max-height:none}
+#stage .lesson-zoom-dialog .video-wrap{max-height:none}
+@media(min-width:901px) and (max-height:740px){
+ #stage .route-slide{--heading-height:113px;--body-gap:11px}
+ #stage .route-slide .slidehead{padding-top:13px;gap:5px}
+ #stage .route-slide .slidehead h1{font-size:clamp(29px,3vw,42px)}
+ #stage .route-slide .slide-content{padding-top:10px;padding-bottom:16px}
+ #stage .route-slide .card{gap:9px;padding:12px}
+ #stage .route-slide .explain{padding:9px 11px;gap:7px}
+ #stage .route-slide .codebody{line-height:1.4}
+ #stage .route-slide .codebody.dense{line-height:1.34}
+}
+@media(min-width:901px) and (min-height:900px){
+ #stage .route-slide .slidehead{gap:9px}
+ #stage .route-slide .card{gap:16px;padding:22px}
+ #stage .route-slide .slide-content{padding-top:18px}
+}
+@media(max-width:900px){
+ #stage .route-slide{--slide-pad:20px;--heading-height:clamp(132px,19vh,166px);--body-gap:14px}
+ #stage .route-slide .slidehead h1{font-size:clamp(25px,4.2vw,36px)}
+ #stage .route-slide .slidehead{padding-top:13px;gap:5px}
+ #stage .route-slide .slidehead p{font-size:14px}
+ #stage .route-slide .route-kicker{flex-wrap:wrap;gap:4px}
+ #stage .route-slide .photo img{max-height:none}
+ #stage .route-slide .codebody{max-height:44vh}
+ #stage .route-slide .panel-heading h2{font-size:21px}
+ .zoom-dialog-head{gap:8px;padding:10px}.zoom-dialog-content{padding:10px}
+}
+@media(max-width:480px){
+ #stage .route-slide{--heading-height:168px;--slide-pad:14px}
+ #stage .route-slide .slidehead h1{font-size:25px}
+ #stage .route-slide .slidehead p{line-height:1.3}
+ #stage .route-slide .route-kicker .lesson-model{font-size:9px}
+ .codebar{padding:7px 8px;flex-wrap:wrap}.codebar-tools{margin-left:auto}
+ .zoom-dialog-head strong{font-size:12px}.zoom-close{font-size:11px;padding:8px}
+}
+/* Dense examples keep their full text accessible in the independently scrollable code box. */
+#stage .route-slide .slide-content>*{min-width:0}
+#stage .route-slide .compact-code{min-width:0;max-width:100%}
+#stage .route-slide .cols>.stack{min-width:0;grid-template-columns:minmax(0,1fr)}
+@media(min-width:901px) and (max-height:850px){
+ #stage .route-slide[data-slide="9"] .train svg,#stage .route-slide[data-slide="10"] .train svg{max-height:108px}
+ #stage .route-slide[data-slide="9"] .card,#stage .route-slide[data-slide="10"] .card{gap:9px}
+ #stage .route-slide[data-slide="26"] .codebody{max-height:30vh}
+}
+@media(max-width:900px){
+ #stage .route-slide .cols,#stage .route-slide .cols.wide,#stage .route-slide .hero{grid-template-columns:minmax(0,1fr)}
+ #stage .route-slide .route-kicker{min-height:30px;align-items:start;align-content:start}
+ #stage .route-slide{--heading-height:184px}
+}
+/* Extra space between adjacent visual elements within a shared demo. */
+#stage .route-slide .train + .array{margin-top:10px}
+#stage .route-slide .codebox + .codebox{margin-top:var(--body-gap)}
+@media(min-width:901px) and (max-height:850px){
+ #stage .route-slide[data-slide="10"] .codebody{max-height:41vh}
+}
+/* Presenter mode: short progress indicator, without moving the slide header. */
+#presenterMode[aria-pressed="true"]{color:var(--green);border-color:#62814f;background:#233925}
+#presenterMode{white-space:nowrap}
+.presenter-status{font:600 12px var(--mono);color:var(--muted);white-space:nowrap;min-width:0;max-width:22vw;overflow:hidden;text-overflow:ellipsis}
+#restartSteps{flex-shrink:0;padding:7px 10px;color:var(--green);font-size:17px;line-height:1}
+#restartSteps[hidden]{display:none}
+@media(max-width:900px){.presenter-status{max-width:28vw;font-size:11px}.top .section{display:none}}
+@media(max-width:600px){.presenter-status{max-width:none;flex:1}.foot .navright{gap:7px}.top .navtools{max-width:64%;gap:3px}.top .navtools button,.top .route-link{font-size:10px;padding:5px 6px}}
+
+/* Focus after an explicit slide jump, without drawing a box around the entire slide. */
+#stage:focus{outline:none}

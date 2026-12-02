@@ -14,8 +14,19 @@ De code met namen en de code met objecten zijn twee zelfstandige voorbeelden.
 Gebruik één variant; meng geen strings en objecten in dezelfde inventaris.
 De bestaande voorwaarden van de weekopdracht zijn ongewijzigd.
 
-Geen servercode, installaties of externe JavaScript-bibliotheken nodig.
+Geen servercode of installatie nodig. Prism (syntax highlighting) wordt lokaal meegeleverd; geen CDN nodig.
 Het vondstenlogboek is een lesmodel, geen GTA-uitrustingsmenu.
 Het briefingbeeld is lokaal opgeslagen uit het aangeleverde screenshot (GTA Series Videos).
 De overige gameplaybeelden en YouTube-video laden extern; controleer die op je webhost.
 Lokale SVG's zijn lesillustraties. Zie BRONNEN_EN_CONTROLE.txt.
+
+NIEUWE PRESENTATIEBEDIENING
+- De titel, subtitel en start van de inhoud hebben een vaste positie.
+- Bij elk codeblok, demonstratiepaneel en missiebeeld staat een zoomknop (+).
+- In de vergrote weergave: + en - in stappen van 25%, tot 200%.
+  Terug naar 100%, Sluiten of Escape sluit de vergrote weergave.
+- De interactieve demo en de kopieerbare code behouden hun toestand bij het zoomen.
+- Een video kan vooraf worden vergroot; tijdens afspelen gebruik je de fullscreenknop
+  van de YouTube-speler.
+- Op kleine schermen scrollt alleen de inhoud; lange codeblokken zijn zelfstandig
+  scrollbaar. De vaste kop en navigatie blijven zichtbaar.

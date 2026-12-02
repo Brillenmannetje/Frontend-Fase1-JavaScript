@@ -1,0 +1,58 @@
+JAVASCRIPT LES 5 — SAN ANDREAS / TWEE LESMOMENTEN
+
+1. Pak de volledige ZIP uit.
+2. Upload alle bestanden en assets naar dezelfde map op je webhost.
+3. Open index.html en kies lesmoment 1 of 2.
+
+Lesmoment 1: 24 dia's, inclusief de oorspronkelijke introductie, video en het interactieve missieverloop.
+Lesmoment 2: 29 dia's.
+De normale pijltjes en de keuzelijst geven toegang tot alle dia's in de lesvolgorde.
+Er is geen aparte leerroute meer. Gebruik de keuzelijst om bij de klassikale instructie
+binnen ongeveer 20 minuten te blijven. De volledige uitleg is ook voor zelfstudie.
+
+De code met namen en de code met objecten zijn twee zelfstandige voorbeelden.
+Gebruik één variant; meng geen strings en objecten in dezelfde inventaris.
+De bestaande voorwaarden van de weekopdracht zijn ongewijzigd.
+
+Geen servercode of installatie nodig. Prism (syntax highlighting) wordt lokaal meegeleverd; geen CDN nodig.
+Het vondstenlogboek is een lesmodel, geen GTA-uitrustingsmenu.
+Het briefingbeeld is lokaal opgeslagen uit het aangeleverde screenshot (GTA Series Videos).
+De overige gameplaybeelden en YouTube-video laden extern; controleer die op je webhost.
+Lokale SVG's zijn lesillustraties. Zie BRONNEN_EN_CONTROLE.txt.
+
+NIEUWE PRESENTATIEBEDIENING
+- De titel, subtitel en start van de inhoud hebben een vaste positie.
+- Bij elk codeblok, demonstratiepaneel en missiebeeld staat een zoomknop (+).
+- In de vergrote weergave: + en - in stappen van 25%, tot 200%.
+  Terug naar 100%, Sluiten of Escape sluit de vergrote weergave.
+- De interactieve demo en de kopieerbare code behouden hun toestand bij het zoomen.
+- Een video kan vooraf worden vergroot; tijdens afspelen gebruik je de fullscreenknop
+  van de YouTube-speler.
+- Op kleine schermen scrollt alleen de inhoud; lange codeblokken zijn zelfstandig
+  scrollbaar. De vaste kop en navigatie blijven zichtbaar.
+
+PRESENTERMODUS (LOGITECH EN TOETSENBORD)
+- Standaard staat Presenter: aan. De knop bovenaan zet deze functie aan of uit.
+  De instelling blijft behouden tussen de twee lesmomenten als browseropslag is toegestaan.
+- Volgende (PageDown of pijl-rechts) voert op een interactieve dia eerst de volgende
+  geplande demonstratiestap uit. Na de laatste stap gaat de volgende klik naar de volgende dia.
+  De pijltjes op het scherm werken op dezelfde manier; spatie werkt als volgende wanneer
+  je geen knop of invoerveld bedient.
+- Vorige (PageUp of pijl-links) gaat op dezelfde dia één stap terug door de demo opnieuw
+  op te bouwen. Vanaf de beginstand ga je naar de vorige dia, in de beginstand.
+- De teller onderaan toont hoeveel demonstratiestappen zijn uitgevoerd.
+- Handmatig de eerstvolgende geplande knop aanklikken telt ook als één stap.
+  Kies je een andere actie, dan blijft vrije bediening mogelijk en gaat de presenter
+  bij de volgende klik rechtstreeks naar de volgende dia. Gebruik de ronde pijl (herstart)
+  onderaan om de demo en de geplande stappen vanaf het begin opnieuw te doorlopen.
+- Presenter: uit, Shift+pijl-rechts/links, Shift+PageDown/PageUp en de dia-keuzelijst
+  blijven beschikbaar om rechtstreeks tussen dia's te navigeren. Home en End gaan
+  naar de eerste en laatste dia. F schakelt volledig scherm in/uit.
+- De video wordt bewust niet automatisch gestart. Speel hem zelf af. Klik na de video
+  buiten de YouTube-speler om de toetsen weer aan de presentatie te geven.
+- Sluit een vergroot paneel eerst (Escape of Sluiten) voordat je verder klikt;
+  de pijltjes en PageUp/PageDown blijven in de vergrote weergave scrolltoetsen.
+- Bij een open keuzemenu/invoerveld is normale toetsenbordbediening behouden.
+  Klik indien nodig buiten het menu om de presenter weer te gebruiken.
+- Geen Logitech-software nodig voor een presenter die PageDown/PageUp of pijltoetsen
+  naar de browser stuurt. Aangepaste hardware-/softwaretoewijzingen kunnen afwijken.
